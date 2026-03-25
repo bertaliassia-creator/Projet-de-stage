@@ -1,0 +1,90 @@
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* form inputs */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.inputGroup label {
+  margin-bottom: 4px;
+  font-weight: bold;
+  color: #555;
+}
+
+.inputGroup input,
+.inputGroup select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* select row for region & ville */
+.selectRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.selectRow label {
+  font-weight: bold;
+  color: #555;
+}
+
+/* buttons */
+.buttonGroup {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.save {
+  background-color: #2196F3;
+  color: white;
+}
+
+.save:hover {
+  background-color: #0b7dda;
+}
+
+.back {
+  background-color: #aaa;
+  color: white;
+}
+
+.back:hover {
+  background-color: #888;
+}
+
+/* responsive */
+@media screen and (max-width: 480px) {
+  .selectRow {
+    flex-direction: column;
+  }
+}

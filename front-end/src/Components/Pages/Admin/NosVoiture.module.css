@@ -1,0 +1,317 @@
+:root {
+  --primary-color: #4361ee;
+  --secondary-color: #7209b7;
+  --danger-color: #f72585;
+  --danger-hover: #d9045e;
+  --success-color: #4caf50;
+  --card-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+  --card-radius: 24px;
+  --button-radius: 12px;
+  --bg-gradient-start: #ffffff;
+  --bg-gradient-end: #f8fafc;
+  --font-color: #1e293b;
+  --text-muted: #64748b;
+  --border-light: rgba(0, 0, 0, 0.05);
+}
+
+/* ===== CONTAINER ===== */
+.nosVoituresContainer {
+  padding: 2rem 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nosVoituresContainer h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+}
+
+.nosVoituresContainer h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+/* ===== GRID ===== */
+.nosVoituresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+/* ===== CARD ===== */
+.nosVoituresCard {
+  background: var(--bg-gradient-start);
+  border-radius: var(--card-radius);
+  padding: 1.2rem;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light);
+}
+
+.nosVoituresCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--danger-color));
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.nosVoituresCard:hover::before {
+  transform: translateX(0);
+}
+
+.nosVoituresCard:hover {
+  transform: translateY(-12px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* ===== IMAGE ===== */
+.nosVoituresCard img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.nosVoituresCard:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== TEXT ===== */
+.nosVoituresCard h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--font-color);
+  letter-spacing: -0.3px;
+}
+
+.nosVoituresCard p {
+  margin: 0.4rem 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.nosVoituresCard p:first-of-type {
+  margin-top: 0.5rem;
+}
+
+/* Ajout d'icônes simulées via pseudo-éléments */
+.nosVoituresCard p:nth-of-type(1)::before {
+  content: '📅';
+  font-size: 1rem;
+}
+
+.nosVoituresCard p:nth-of-type(2)::before {
+  content: '💰';
+  font-size: 1rem;
+}
+
+/* ===== BUTTONS WRAPPER ===== */
+.buttonsWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ===== BUTTON GENERAL ===== */
+.buttonsWrapper button {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: var(--button-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.buttonsWrapper button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.buttonsWrapper button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* ===== MODIFIER ===== */
+.modifyBtn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+}
+
+.modifyBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(67, 97, 238, 0.4);
+}
+
+/* ===== SUPPRIMER ===== */
+.deleteBtn {
+  background: linear-gradient(135deg, var(--danger-color), var(--danger-hover));
+  color: white;
+  box-shadow: 0 4px 12px rgba(247, 37, 133, 0.3);
+}
+
+.deleteBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(247, 37, 133, 0.4);
+  background: linear-gradient(135deg, var(--danger-hover), var(--danger-color));
+}
+
+/* ===== BADGE PRIX ===== */
+.nosVoituresCard p:last-of-type {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.1));
+  display: inline-flex;
+  padding: 0.3rem 1rem;
+  border-radius: 30px;
+  width: auto;
+  margin: 0.8rem auto 0;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nosVoituresCard {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--index, 0) * 0.05s);
+}
+
+/* Animation delay pour chaque carte */
+.nosVoituresCard:nth-child(1) { --index: 1; }
+.nosVoituresCard:nth-child(2) { --index: 2; }
+.nosVoituresCard:nth-child(3) { --index: 3; }
+.nosVoituresCard:nth-child(4) { --index: 4; }
+.nosVoituresCard:nth-child(5) { --index: 5; }
+.nosVoituresCard:nth-child(6) { --index: 6; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .nosVoituresGrid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nosVoituresContainer {
+    padding: 1rem;
+  }
+  
+  .nosVoituresContainer h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .nosVoituresGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .nosVoituresCard {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nosVoituresCard img {
+    height: 200px;
+  }
+
+  .buttonsWrapper {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .buttonsWrapper button {
+    width: 100%;
+    padding: 0.6rem 1rem;
+  }
+  
+  .nosVoituresCard h3 {
+    font-size: 1.2rem;
+  }
+  
+  .nosVoituresCard p {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== SCROLLBAR STYLING (optionnel) ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-gradient-end);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}

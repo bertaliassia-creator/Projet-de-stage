@@ -1,0 +1,159 @@
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #00d4ff;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #ff4d4f;
+  --bg-gradient-start: #f9f9f9;
+  --bg-gradient-end: #e6f0ff;
+  --card-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  --card-shadow-hover: 0 15px 35px rgba(0,0,0,0.15);
+  --table-border: #ddd;
+  --badge-radius: 12px;
+}
+
+.reservationContainer {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 25px 20px;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: auto; /* scroll افقي إذا الجدول كبير */
+}
+
+.reservationContainer h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #222;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+}
+
+.reservationTable {
+  width: 100%;
+  min-width: 1100px; /* يضمن عرض الجدول كامل */
+  border-collapse: collapse;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+  animation-delay: 0.2s;
+}
+
+.reservationTable th,
+.reservationTable td {
+  padding: 12px 15px;
+  border: 1px solid var(--table-border);
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reservationTable th {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.reservationTable tbody tr {
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reservationTable tbody tr:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* الصور */
+.reservationTable img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reservationTable img:hover {
+  transform: scale(1.08);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* زر Details */
+.reservationTable button {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reservationTable button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Badges للstatut */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--badge-radius);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+}
+
+.badge.confirmee { background-color: var(--success-color); }
+.badge.en_attente { background-color: var(--warning-color); }
+.badge.annulee { background-color: var(--danger-color); }
+
+.badge:hover {
+  transform: scale(1.05);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Fade in Up animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .reservationTable th, .reservationTable td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reservationContainer {
+    padding: 15px;
+  }
+  .reservationTable th, .reservationTable td {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+  .reservationTable img {
+    width: 60px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reservationTable th, .reservationTable td {
+    font-size: 11px;
+    padding: 6px 4px;
+  }
+}

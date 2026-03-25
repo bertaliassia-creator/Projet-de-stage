@@ -1,0 +1,527 @@
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2f8 100%);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1e2b3c 0%, #2c3e50 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #6c757d;
+  font-size: 15px;
+}
+
+/* STATS CARDS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.statCard {
+  background: white;
+  padding: 20px 16px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.statNumber {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e2b3c;
+  margin-bottom: 6px;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #6c757d;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* FILTER TABS */
+.filterTabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filterTab {
+  padding: 10px 20px;
+  border-radius: 40px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  color: #5a6e7c;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.filterTab:hover {
+  background: #e9ecef;
+  transform: translateY(-1px);
+}
+
+.filterTab.active {
+  background: linear-gradient(135deg, #1e2b3c 0%, #2c3e50 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(30, 43, 60, 0.2);
+}
+
+/* CARD */
+.reservationCard {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.reservationCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  border-color: rgba(30, 43, 60, 0.1);
+}
+
+/* IMAGE */
+.imageContainer {
+  width: 140px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8f9fa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.reservationCard:hover .image {
+  transform: scale(1.05);
+}
+
+/* CARD CONTENT */
+.cardContent {
+  flex: 1;
+}
+
+.cardContent h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e2b3c;
+}
+
+/* DATES */
+.dates {
+  font-size: 13px;
+  color: #6c757d;
+  margin: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 6px 12px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+/* PRICE */
+.price {
+  font-weight: 700;
+  font-size: 18px;
+  color: #1e2b3c;
+  margin: 10px 0 8px 0;
+}
+
+/* STATUS BADGES */
+.statusPending,
+.statusConfirmed,
+.statusCancelled,
+.statusCompleted {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 30px;
+  width: fit-content;
+  margin-top: 8px;
+}
+
+.statusPending {
+  background: #fff3e0;
+  color: #e67e22;
+}
+
+.statusConfirmed {
+  background: #e8f5e9;
+  color: #27ae60;
+}
+
+.statusCancelled {
+  background: #fee;
+  color: #e74c3c;
+}
+
+.statusCompleted {
+  background: #e3f2fd;
+  color: #2980b9;
+}
+
+/* CANCEL BUTTON */
+.cancelButton {
+  background: transparent;
+  border: 1.5px solid #e74c3c;
+  color: #e74c3c;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.cancelButton:hover {
+  background: #e74c3c;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+/* EMPTY STATE */
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 24px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.emptyIcon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.emptyState h3 {
+  font-size: 20px;
+  color: #1e2b3c;
+  margin-bottom: 8px;
+}
+
+.emptyState p {
+  color: #6c757d;
+  margin-bottom: 24px;
+}
+
+/* PRIMARY BUTTON */
+.primaryButton {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #1e2b3c 0%, #2c3e50 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 43, 60, 0.3);
+}
+
+/* LOADING */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 16px;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #e9ecef;
+  border-top: 3px solid #1e2b3c;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loadingContainer p {
+  color: #6c757d;
+  font-size: 14px;
+}
+
+/* ERROR MESSAGE */
+.errorMessage {
+  background: #fee;
+  border-left: 4px solid #e74c3c;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: #e74c3c;
+  font-size: 14px;
+}
+
+.retryButton {
+  padding: 8px 16px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.retryButton:hover {
+  background: #c0392b;
+  transform: translateY(-1px);
+}
+
+/* ANIMATIONS */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 16px 12px;
+  }
+
+  .statNumber {
+    font-size: 24px;
+  }
+
+  .reservationCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .imageContainer {
+    width: 100%;
+    height: 160px;
+  }
+
+  .filterTabs {
+    gap: 8px;
+  }
+
+  .filterTab {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .cancelButton {
+    width: 100%;
+    text-align: center;
+  }
+
+  .dates {
+    font-size: 12px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .filterTabs {
+    flex-wrap: wrap;
+  }
+
+  .filterTab {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .cardContent h3 {
+    font-size: 16px;
+  }
+}
+/* Durée */
+.duration {
+  font-size: 13px;
+  color: #6c757d;
+  margin: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8f9fa;
+  padding: 4px 12px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+/* Bouton annuler désactivé */
+.cancelButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #ccc;
+  border-color: #ccc;
+  color: #666;
+}
+
+.cancelButton:disabled:hover {
+  transform: none;
+  box-shadow: none;
+  background: #ccc;
+}
+/* Ajoutez ces styles à votre fichier CSS existant */
+
+/* Statistiques avec 5 éléments */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+/* Carte annulée */
+.cancelledCard {
+    opacity: 0.85;
+    background: #fafafa;
+    border-left: 4px solid #e74c3c;
+}
+
+.cancelledCard:hover {
+    opacity: 0.95;
+}
+
+/* Prix annulé */
+.cancelledPrice {
+    text-decoration: line-through;
+    color: #95a5a6 !important;
+}
+
+/* Badge annulé */
+.cancelledBadge {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fee;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #e74c3c;
+    text-align: center;
+}
+
+.cancelledBadge span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Information d'annulation */
+.cancelledInfo {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e0e0e0;
+}
+
+.cancelledDate {
+    font-size: 11px;
+    color: #95a5a6;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Responsive pour 5 statistiques */
+@media (max-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

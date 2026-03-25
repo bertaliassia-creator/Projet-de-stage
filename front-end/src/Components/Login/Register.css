@@ -1,0 +1,147 @@
+/* ===== CONTAINER ===== */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e9ecef;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== CARD ===== */
+.register-card {
+  width: 900px;
+  max-width: 95%;
+  display: flex;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* ===== IMAGE SIDE ===== */
+.register-left {
+  flex: 1;
+  overflow: hidden;
+}
+
+.register-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== FORM SIDE ===== */
+.register-right {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== FORM ===== */
+.register-right form {
+  width: 100%;
+}
+
+.register-right h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* ===== INPUTS ===== */
+.register-right input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.register-right input:focus {
+  border-color: #0d6efd;
+  outline: none;
+}
+
+/* ===== BUTTON ===== */
+.register-right button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #0d6efd;
+  color: white;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.register-right button:hover {
+  background: #0b5ed7;
+}
+
+/* ===== LOGIN LINK ===== */
+.login-link {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.login-link a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .register-card {
+    flex-direction: column;
+  }
+
+  .register-left {
+    height: 200px;
+  }
+}
+
+/* ===== SELECT ROW ===== */
+.select-row {
+  display: flex;
+  gap: 15px; /* مسافة بين region و ville */
+  margin-bottom: 20px;
+}
+
+.select-row select {
+  flex: 1; /* كل select ياخد نفس الحجم */
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+  font-size: 14px;
+  color: #555;
+  background: #fff;
+  transition: 0.3s;
+}
+
+.select-row select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+.select-row select:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .select-row {
+    flex-direction: column;
+  }
+}

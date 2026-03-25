@@ -1,0 +1,168 @@
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #00d4ff;
+  --bg-gradient-start: #f9f9f9;
+  --bg-gradient-end: #e6f0ff;
+  --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+  --input-border: #ccc;
+  --input-border-focus: #007bff;
+}
+
+.ajouterVoitureForm {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 40px 30px;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease, transform 0.3s ease;
+}
+
+.ajouterVoitureForm:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.ajouterVoitureForm form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ajouterVoitureForm label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #222;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+}
+
+.ajouterVoitureForm input[type="text"],
+.ajouterVoitureForm input[type="file"] {
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  font-size: 15px;
+  transition: border 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+}
+
+.ajouterVoitureForm input[type="text"]:focus,
+.ajouterVoitureForm input[type="file"]:focus {
+  border-color: var(--input-border-focus);
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.ajouterVoitureForm input[type="submit"],
+.ajouterVoitureForm input[type="reset"] {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+  margin-top: 10px;
+}
+
+.ajouterVoitureForm input[type="submit"]:hover,
+.ajouterVoitureForm input[type="reset"]:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Image Preview */
+.imagePreview {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+}
+
+.imagePreview img {
+  width: 100px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease;
+}
+
+.imagePreview img:hover {
+  transform: scale(1.05);
+}
+
+/* Fade in Up animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Delay animations en cascade */
+.ajouterVoitureForm label:nth-child(1) { animation-delay: 0.1s; }
+.ajouterVoitureForm input[type="text"]:nth-of-type(1) { animation-delay: 0.2s; }
+.ajouterVoitureForm input[type="text"]:nth-of-type(2) { animation-delay: 0.3s; }
+.ajouterVoitureForm input[type="text"]:nth-of-type(3) { animation-delay: 0.4s; }
+.ajouterVoitureForm input[type="text"]:nth-of-type(4) { animation-delay: 0.5s; }
+.imagePreview { animation-delay: 0.6s; }
+.ajouterVoitureForm input[type="submit"] { animation-delay: 0.7s; }
+.ajouterVoitureForm input[type="reset"] { animation-delay: 0.8s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ajouterVoitureForm {
+    padding: 30px 20px;
+  }
+  .imagePreview img {
+    width: 80px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ajouterVoitureForm {
+    padding: 25px 15px;
+  }
+  .imagePreview img {
+    width: 70px;
+    height: 50px;
+  }
+  .ajouterVoitureForm input[type="submit"],
+  .ajouterVoitureForm input[type="reset"] {
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+}
+/* زر Retour أحمر */
+.ajouterVoitureForm input[type="reset"] {
+  background: linear-gradient(90deg, #ff4d4f, #ff7875); /* ألوان أحمر متدرجة */
+  color: #fff;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+  margin-top: 10px;
+}
+
+.ajouterVoitureForm input[type="reset"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(255, 77, 79, 0.3); /* shadow أحمر خفيف */
+}

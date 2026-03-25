@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+/* --- THE SIDEBAR CONTAINER --- */
+.navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 85px;
+    height: 100vh;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid #fff;
+    transition: width 0.4s ease, background 0.4s ease;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+/* Expand on Hover */
+.navigation:hover {
+    width: 300px;
+}
+
+/* --- LIST --- */
+.navigation ul {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    margin: 10px 0;
+}
+
+/* --- ITEMS --- */
+.navigation ul li {
+    position: relative;
+    list-style: none;
+    width: 100%;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    transition: background 0.3s;
+}
+
+/* ACTIVE + HOVER */
+.navigation ul li:hover,
+.navigation ul li.active {
+    background: #2f323e;
+}
+
+/* --- LINKS --- */
+.navigation ul li a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s;
+}
+
+/* TEXT + ICON COLOR */
+.navigation ul li:hover a,
+.navigation ul li.active a {
+    color: #fff;
+}
+
+/* --- ICON --- */
+.navigation ul li a .icon {
+    min-width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s;
+}
+
+/* FontAwesome fix */
+.navigation ul li a .icon svg {
+    font-size: 1.6rem;
+}
+
+/* --- TEXT --- */
+.navigation ul li a .title {
+    padding: 0 10px;
+    height: 70px;
+    line-height: 70px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+/* Show text on hover */
+.navigation:hover ul li a .title {
+    opacity: 1;
+}
+
+/* --- MAGIC CURVE --- */
+.navigation ul li:hover a::before,
+.navigation ul li.active a::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -50px;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: 35px 35px 0 10px #2f323e;
+    pointer-events: none;
+}
+
+.navigation ul li:hover a::after,
+.navigation ul li.active a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -50px;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: 35px -35px 0 10px #2f323e;
+    pointer-events: none;
+}
+
+/* --- DASHBOARD CONTENT --- */
+.dashboard-content {
+    margin-left: 85px; /* initial sidebar width */
+    padding: 20px;
+    transition: margin-left 0.4s ease;
+}
+
+/* Move content when sidebar expands */
+.navigation:hover ~ .dashboard-content {
+    margin-left: 300px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .navigation {
+        width: 0;
+        border-radius: 0;
+    }
+
+    .navigation.active {
+        width: 250px;
+    }
+
+    .dashboard-content {
+        margin-left: 0;
+    }
+
+    .navigation.active ~ .dashboard-content {
+        margin-left: 250px;
+    }
+
+    .navigation:hover {
+        width: 250px; /* prevent weird hover effect on mobile */
+    }
+}
